@@ -47,7 +47,7 @@ with live_tab:
         st.session_state.live_state = new_live_state(int(seed), lanes)
 
     if st.session_state.live_running:
-        st_autorefresh(interval=300, limit=None, key="traffic_animation_refresh")
+        st_autorefresh(interval=500, limit=None, key="traffic_animation_refresh")
         step_live(st.session_state.live_state, arrival_rate, st.session_state.live_strategy,
                   fixed_green, min_green, max(max_green, min_green))
 
