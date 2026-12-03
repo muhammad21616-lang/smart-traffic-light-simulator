@@ -9,21 +9,22 @@ def intersection_animation_figure(state):
     road = "#3f4650"
     lane_line = "#d1d5db"
 
-    # Road surfaces
-   fig.add_shape(
-    type="rect",
-    x0=-14, y0=-55, x1=14, y1=55,
-    fillcolor=road,
-    line=dict(color=road),
-    layer="below"
-)
-   fig.add_shape(
-    type="rect",
-    x0=-55, y0=-14, x1=55, y1=14,
-    fillcolor=road,
-    line=dict(color=road),
-    layer="below"
-)
+    # Road surfaces (background layer)
+    fig.add_shape(
+        type="rect",
+        x0=-14, y0=-55, x1=14, y1=55,
+        fillcolor=road,
+        line=dict(color=road),
+        layer="below"
+    )
+
+    fig.add_shape(
+        type="rect",
+        x0=-55, y0=-14, x1=55, y1=14,
+        fillcolor=road,
+        line=dict(color=road),
+        layer="below"
+    )
 
     # Lane separators
     for x in [-4.7, 4.7]:
@@ -103,25 +104,18 @@ def intersection_animation_figure(state):
                     x=list(xs),
                     y=list(ys),
                     mode="markers",
-
                     marker=dict(
                         size=26,
                         color=car_colors[direction],
                         symbol="square",
                         opacity=1,
-                        line=dict(
-                            color="white",
-                            width=2.5
-                        )
+                        line=dict(color="white", width=2.5)
                     ),
-
                     name=f"{direction} vehicles",
-
                     text=[
                         f"Vehicle {vehicle_id}"
                         for vehicle_id in ids
                     ],
-
                     hovertemplate=(
                         "%{text}<extra>"
                         + direction
@@ -130,7 +124,7 @@ def intersection_animation_figure(state):
                 )
             )
 
-    # Traffic signal indicators
+    # Traffic signals
     signal_locs = {
         "North": (19, 22),
         "South": (-19, -22),
@@ -139,9 +133,7 @@ def intersection_animation_figure(state):
     }
 
     for direction, (x, y) in signal_locs.items():
-
         is_green = AXIS[direction] == state["axis"]
-
         color = "#22c55e" if is_green else "#ef4444"
 
         fig.add_trace(
@@ -149,27 +141,16 @@ def intersection_animation_figure(state):
                 x=[x],
                 y=[y],
                 mode="markers+text",
-
                 marker=dict(
                     size=20,
                     color=color,
                     opacity=1,
-                    line=dict(
-                        color="white",
-                        width=1.5
-                    )
+                    line=dict(color="white", width=1.5)
                 ),
-
                 text=[direction],
                 textposition="top center",
-
-                textfont=dict(
-                    color="white",
-                    size=11
-                ),
-
+                textfont=dict(color="white", size=11),
                 showlegend=False,
-
                 hovertemplate=(
                     f"{direction}: "
                     f"{'GREEN' if is_green else 'RED'}"
@@ -178,57 +159,41 @@ def intersection_animation_figure(state):
             )
         )
 
-    # Queue information
     counts = queue_counts(state)
 
-    # Stable chart layout
     fig.update_layout(
         title=(
             f"Live Intersection · "
             f"{state['axis']} Axis GREEN · "
             f"Simulation Time {state['tick']} sec"
         ),
-
         height=560,
-
-        margin=dict(
-            l=5, r=5, t=55, b=5
-        ),
-
+        margin=dict(l=5, r=5, t=55, b=5),
         paper_bgcolor="#111827",
         plot_bgcolor="#111827",
-
         font=dict(color="white"),
-
         xaxis=dict(
             range=[-60, 60],
             visible=False,
             scaleanchor="y"
         ),
-
         yaxis=dict(
             range=[-60, 60],
             visible=False
         ),
-
         legend=dict(
             orientation="h",
             y=-0.03
         ),
-
         annotations=[
             dict(
                 x=0,
                 y=0,
                 text="INTERSECTION",
                 showarrow=False,
-                font=dict(
-                    color="#cbd5e1",
-                    size=10
-                )
+                font=dict(color="#cbd5e1", size=10)
             )
         ],
-
         uirevision="traffic-intersection"
     )
 
