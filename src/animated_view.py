@@ -37,7 +37,8 @@ def intersection_animation_figure(state):
             xs, ys, ids = zip(*points)
             fig.add_trace(go.Scatter(
                 x=list(xs), y=list(ys), mode="markers",
-                marker=dict(size=13, color=car_colors[direction], symbol="square", line=dict(color="white", width=1)),
+marker=dict(size=22, color=car_colors[direction], symbol="square",
+            line=dict(color="white", width=2)),
                 name=f"{direction} vehicles", text=[f"Vehicle {i}" for i in ids],
                 hovertemplate="%{text}<extra>" + direction + "</extra>"
             ))
