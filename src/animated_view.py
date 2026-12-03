@@ -10,16 +10,20 @@ def intersection_animation_figure(state):
     lane_line = "#d1d5db"
 
     # Road surfaces
-    fig.add_shape(
-        type="rect",
-        x0=-14, y0=-55, x1=14, y1=55,
-        fillcolor=road, line=dict(color=road)
-    )
-    fig.add_shape(
-        type="rect",
-        x0=-55, y0=-14, x1=55, y1=14,
-        fillcolor=road, line=dict(color=road)
-    )
+   fig.add_shape(
+    type="rect",
+    x0=-14, y0=-55, x1=14, y1=55,
+    fillcolor=road,
+    line=dict(color=road),
+    layer="below"
+)
+   fig.add_shape(
+    type="rect",
+    x0=-55, y0=-14, x1=55, y1=14,
+    fillcolor=road,
+    line=dict(color=road),
+    layer="below"
+)
 
     # Lane separators
     for x in [-4.7, 4.7]:
